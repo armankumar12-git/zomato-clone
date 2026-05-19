@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato | The Ultimate Food Platform</title>
+    <meta name="description"
+        content="Zomato allows you to order from multiple restaurants in a single cart. Experience the future of food delivery.">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Home Specific Styles */
+        .hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(226, 55, 68, 0.9) 0%, rgba(45, 52, 54, 0.8) 100%), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            margin-top: var(--header-height);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: var(--radius-pill);
+            padding: 10px 10px 10px 25px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-light);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 40px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-pill);
+            margin-right: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all var(--transition-fast);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Restaurant Grid */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0 60px;
+        }
+
+        /* 3D Tilt Card Container */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .restaurant-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: transform 0.1s;
+            transform-style: preserve-3d;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .restaurant-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .restaurant-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .restaurant-card:hover .restaurant-img {
+            transform: scale(1.1);
+        }
+
+        .time-badge {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .restaurant-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .restaurant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-name {
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--text-dark);
+            transform: translateZ(20px);
+        }
+
+        .rating {
+            background: var(--success-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .categories-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .tags-wrapper {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Make it mobile responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Zo<span>mato</span></a>
+
+            <nav class="nav-links" id="desktopNav">
+                <a href="#" class="active">Home</a>
+                <a href="pages/orders.html"><i class="fa-solid fa-clock-rotate-left"></i> My Orders</a>
+                <div id="userNavContainer">
+                    <!-- Injected via auth.js -->
+                </div>
+                <a href="#" id="darkModeToggle" style="font-size: 1.2rem;"><i class="fa-solid fa-moon"></i></a>
+            </nav>
+
+            <a href="pages/cart.html" class="cart-icon-wrapper">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <div class="cart-badge" style="display: none;">0</div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content glass">
+            <button class="close-modal" onclick="closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div id="authWrapper">
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <h2 style="margin-bottom: 20px; text-align: center;">Welcome Back</h2>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-input" placeholder="Enter your password (min 6)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                        Don't have an account? <a href="#" id="showSignupBtn"
+                            style="color: var(--primary-color); font-weight: 600;">Sign up</a>
+                    </p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" style="display: none;">
+                    <h2 style="margin-bottom: 20px; text-align: center;">Create Account</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-input" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                        Already have an account? <a href="#" id="showLoginBtn"
+                            style="color: var(--primary-color); font-weight: 600;">Log in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Order from Multiple Restaurants</h1>
+            <p class="hero-subtitle">One App. One Cart. Endless Cravings satisfied.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for restaurants, cuisines, or dishes...">
+                <button class="btn btn-primary" style="border-radius: var(--radius-pill);">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="categories" id="categoriesContainer">
+            <!-- Rendered via JS -->
+        </div>
+
+        <section id="restaurantsSection">
+            <h2 style="font-size: 2rem; margin-bottom: 10px;">Popular Near You</h2>
+            <p style="color: var(--text-light); margin-bottom: 30px;">Discover the best food and drinks</p>
+
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Data injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="background: var(--secondary-color); color: white; padding: 40px 0; margin-top: 60px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-family: var(--font-display); font-weight: 900; margin-bottom: 10px;">Zomato</h2>
+            <p style="opacity: 0.7; margin-bottom: 20px;">The next generation of food delivery.</p>
+            <p style="font-size: 0.85rem; opacity: 0.5;">&copy; 2026 Zomato. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderRestaurants(restaurants);
+
+            // Search Filtering
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = restaurants.filter(r =>
+                    r.name.toLowerCase().includes(term) ||
+                    r.categories.join(' ').toLowerCase().includes(term) ||
+                    r.tags.join(' ').toLowerCase().includes(term)
+                );
+                renderRestaurants(filtered);
+            });
+        });
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            let html = '';
+            categoryFilters.forEach((cat, index) => {
+                html += `<div class="category-btn ${index === 0 ? 'active' : ''}" onclick="filterCategory('${cat}', this)">${cat}</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function filterCategory(cat, element) {
+            // Update active state
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            if (cat === 'All') {
+                renderRestaurants(restaurants);
+            } else {
+                const filtered = restaurants.filter(r => r.categories.includes(cat) || r.tags.includes(cat));
+                renderRestaurants(filtered);
+            }
+        }
+
+        function renderRestaurants(dataList) {
+            const grid = document.getElementById('restaurantGrid');
+
+            if (dataList.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">No restaurants found matching your criteria.</p>';
+                return;
+            }
+
+            let html = '';
+            dataList.forEach(r => {
+                let tagsHTML = '';
+                r.tags.forEach(t => {
+                    const tagClass = t.toLowerCase() === 'non-veg' ? 'tag-nonveg' : 'tag-veg';
+                    tagsHTML += `<span class="tag ${tagClass}">${t}</span>`;
+                });
+
+                html += `
+                    <div class="card-container" onclick="window.location.href='pages/restaurant.html?id=${r.id}'">
+                        <div class="restaurant-card tilt-card">
+                            <div class="restaurant-img-wrapper">
+                                <div style="position: absolute; top: 15px; left: 15px; background: ${r.route === 'Route A' ? '#4facfe' : '#f093fb'}; color: white; padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; box-shadow: var(--shadow-sm); z-index: 2;">
+                                    <i class="fa-solid fa-map-location-dot"></i> ${r.route || 'Route A'}
+                                </div>
+                                <img src="${r.image}" alt="${r.name}" class="restaurant-img">
+                                <div class="time-badge">${r.time}</div>
+                            </div>
+                            <div class="restaurant-info">
+                                <div class="restaurant-header">
+                                    <h3 class="restaurant-name">${r.name}</h3>
+                                    <div class="rating">${r.rating} <i class="fa-solid fa-star" style="font-size:0.7rem;"></i></div>
+                                </div>
+                                <div class="categories-text">${r.categories.join(', ')}</div>
+                                <div class="tags-wrapper">
+                                    ${tagsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+
+            // Re-initialize 3D tilt
+            initTiltEffects();
+        }
+
+        // 3D Tilt Effect Implementation (Vanilla JS)
+        function initTiltEffects() {
+            const cards = document.querySelectorAll('.tilt-card');
+
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // x position within the element.
+                    const y = e.clientY - rect.top;  // y position within the element.
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10deg
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                    card.style.transition = 'transform 0.5s ease';
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none'; // remove transition for smooth tracking
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>

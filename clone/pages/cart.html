@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Zomato</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .cart-page-header {
+            padding: 40px 0 20px;
+            margin-top: var(--header-height);
+        }
+        
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .order-summary {
+            position: sticky;
+            top: calc(var(--header-height) + 20px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">Z<span>omato</span></a>
+            <nav class="nav-links" id="desktopNav">
+                <a href="../index.html">Home</a>
+                <a href="orders.html"><i class="fa-solid fa-clock-rotate-left"></i> My Orders</a>
+                <div id="userNavContainer"></div>
+                <a href="#" class="active"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+                <a href="#" id="darkModeToggle" style="font-size: 1.2rem;"><i class="fa-solid fa-moon"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container cart-page-header" style="display: flex; align-items: center; gap: 20px;">
+        <a href="../index.html" style="background: var(--card-bg); color: var(--text-dark); padding: 10px 20px; border-radius: var(--radius-pill); border: 1px solid var(--border-color); text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: var(--shadow-sm); transition: transform 0.2s;"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        <h1 style="margin: 0;">Your Cart</h1>
+    </div>
+
+    <main class="container cart-layout">
+        <div id="cartContainer">
+            <!-- Injected by cart.js -->
+        </div>
+        
+        <div>
+            <div class="glass order-summary" style="padding: 20px; border-radius: var(--radius-md);">
+                <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Order Summary</h3>
+                <div id="orderSummary">
+                    <!-- Injected by cart.js -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/cart.js"></script>
+</body>
+</html>
